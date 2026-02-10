@@ -1,0 +1,828 @@
+{
+  "name": "/api/v1/bloqueio",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/api/v1/bloqueio",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -96,
+        -112
+      ],
+      "id": "b1c7bc55-e9a6-4172-8f6d-a5e2dcdae428",
+      "name": "bloqueio",
+      "webhookId": "a4d95dc3-5a6a-4f26-9099-cbbe7db94d98"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/api/v1/desbloqueio",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -96,
+        416
+      ],
+      "id": "98b27f72-bb21-4c70-b642-dcce77c8bbb7",
+      "name": "desbloqueio",
+      "webhookId": "a4d95dc3-5a6a-4f26-9099-cbbe7db94d98"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "108446c1-3047-48af-bc7c-b93b3a8aa438",
+              "leftValue": "={{ $json.body }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "f8ee3849-79ac-429a-b301-2bc47d189755",
+              "leftValue": "={{ $json.body.usuario_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        112,
+        -112
+      ],
+      "id": "eb5ed711-4794-45b7-8782-fa5993022032",
+      "name": "Possui body"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "108446c1-3047-48af-bc7c-b93b3a8aa438",
+              "leftValue": "={{ $json.body }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "f8ee3849-79ac-429a-b301-2bc47d189755",
+              "leftValue": "={{ $json.body.usuario_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        128,
+        416
+      ],
+      "id": "7787d5e0-aa07-4cf8-a111-c3c5b65a0faf",
+      "name": "Possui body1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"error\": \"Dados inválidos\",\n  \"message\": \"Certifique-se de que o usuario_id foram enviados corretamente.\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        480,
+        0
+      ],
+      "id": "d6209006-133e-4d6e-8cb3-5ce32caeb0f8",
+      "name": "body errado"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"error\": \"Dados inválidos\",\n  \"message\": \"Certifique-se de que o usuario_id foram enviados corretamente.\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        464,
+        544
+      ],
+      "id": "457c2b33-1b5e-4f2d-aba3-24df06813f0d",
+      "name": "body errado1"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "agendamentos",
+          "mode": "list",
+          "cachedResultName": "agendamentos"
+        },
+        "limit": 1,
+        "where": {
+          "values": [
+            {
+              "column": "id",
+              "value": "={{ $json.params.id }}"
+            },
+            {
+              "column": "usuario_id",
+              "value": "={{ $json.params.id }}"
+            }
+          ]
+        },
+        "combineConditions": "OR",
+        "sort": {
+          "values": [
+            {
+              "column": "data_agendada",
+              "direction": "DESC"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        720,
+        -128
+      ],
+      "id": "0968a537-b0c3-429c-87a3-41168cdbb515",
+      "name": "Select rows from agendamentos",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "qXcfSLkHToHvL1IY",
+          "name": "akehome-n8n-database"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "agendamentos",
+          "mode": "list",
+          "cachedResultName": "agendamentos"
+        },
+        "limit": 1,
+        "where": {
+          "values": [
+            {
+              "column": "id",
+              "value": "={{ $json.params.id }}"
+            },
+            {
+              "column": "usuario_id",
+              "value": "={{ $json.params.id }}"
+            }
+          ]
+        },
+        "combineConditions": "OR",
+        "sort": {
+          "values": [
+            {
+              "column": "data_agendada",
+              "direction": "DESC"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        736,
+        400
+      ],
+      "id": "52b9e192-30d7-4860-af75-d77b97139ebb",
+      "name": "Select rows from agendamentos2",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "qXcfSLkHToHvL1IY",
+          "name": "akehome-n8n-database"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f037596d-5a61-4707-af68-6e2cf1503ef9",
+              "leftValue": "={{$json.isEmpty()}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1056,
+        -144
+      ],
+      "id": "664d06a7-19d0-4320-aca2-0692d1ebdba4",
+      "name": "Encontrou ?"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"error\": \"Agendamento inexistente\",\n  \"message\": \"O id fornecido não foi encontrado na nossa base de dados.\"\n}",
+        "options": {
+          "responseCode": 404
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1264,
+        0
+      ],
+      "id": "d823aa41-c1e4-4b5c-a4a1-ce671e3276aa",
+      "name": "Agendamento não encontrado"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f037596d-5a61-4707-af68-6e2cf1503ef9",
+              "leftValue": "={{$json.isEmpty()}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1056,
+        384
+      ],
+      "id": "57e77ce7-657a-4b65-a06e-f1bd6e81d948",
+      "name": "Encontrou ?3"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"error\": \"Agendamento inexistente\",\n  \"message\": \"O id fornecido não foi encontrado na nossa base de dados.\"\n}",
+        "options": {
+          "responseCode": 404
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1264,
+        656
+      ],
+      "id": "c555c343-c0a9-4ffe-be62-8a7fd94169fa",
+      "name": "Agendamento não encontrado2"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "usuarios",
+          "mode": "list",
+          "cachedResultName": "usuarios"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('bloqueio').item.json.body.usuario_id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "bloqueado",
+              "displayName": "bloqueado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "inatividade",
+              "displayName": "inatividade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1488,
+        -160
+      ],
+      "id": "ab77e068-3698-46c1-8609-8bcdbd3eea79",
+      "name": "Update rows in a table1",
+      "credentials": {
+        "postgres": {
+          "id": "qXcfSLkHToHvL1IY",
+          "name": "akehome-n8n-database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"success\": true,\n  \"message\": \"Usuário bloqueado atualizado!\"\n}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1776,
+        -160
+      ],
+      "id": "75ea0f00-f81c-447d-bbc5-1f85659bda7c",
+      "name": "Agendamento atualizado1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "usuarios",
+          "mode": "list",
+          "cachedResultName": "usuarios"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "bloqueado": false,
+            "id": "={{ $('desbloqueio').item.json.body.usuario_id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "bloqueado",
+              "displayName": "bloqueado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "inatividade",
+              "displayName": "inatividade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1392,
+        368
+      ],
+      "id": "4f811bca-86d2-4a15-b468-20702cb968f2",
+      "name": "Update rows in a table2",
+      "credentials": {
+        "postgres": {
+          "id": "qXcfSLkHToHvL1IY",
+          "name": "akehome-n8n-database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"success\": true,\n  \"message\": \"Usuário desbloqueado atualizado!\"\n}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1680,
+        368
+      ],
+      "id": "4a87890c-034d-405d-be27-6b20bb21a43d",
+      "name": "Agendamento atualizado2"
+    }
+  ],
+  "pinData": {
+    "bloqueio": [
+      {
+        "json": {
+          "headers": {
+            "content-type": "application/json",
+            "user-agent": "PostmanRuntime/7.51.1",
+            "accept": "*/*",
+            "cache-control": "no-cache",
+            "postman-token": "3d2ccb4d-a58a-4ed9-a351-b7896c9e7cfb",
+            "host": "localhost:5678",
+            "accept-encoding": "gzip, deflate, br",
+            "connection": "keep-alive",
+            "content-length": "28"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "usuario_id": "8f10a669-049c-4638-b9cb-c914afe6c99b"
+          },
+          "webhookUrl": "http://localhost:5678/webhook/f978694f-2a33-4f07-b32c-b000f1123e86/api/v1/agendamento/:id",
+          "executionMode": "production"
+        }
+      }
+    ],
+    "desbloqueio": [
+      {
+        "json": {
+          "headers": {
+            "content-type": "application/json",
+            "user-agent": "PostmanRuntime/7.51.1",
+            "accept": "*/*",
+            "cache-control": "no-cache",
+            "postman-token": "3d2ccb4d-a58a-4ed9-a351-b7896c9e7cfb",
+            "host": "localhost:5678",
+            "accept-encoding": "gzip, deflate, br",
+            "connection": "keep-alive",
+            "content-length": "28"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "usuario_id": "8f10a669-049c-4638-b9cb-c914afe6c99b"
+          },
+          "webhookUrl": "http://localhost:5678/webhook/f978694f-2a33-4f07-b32c-b000f1123e86/api/v1/agendamento/:id",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "bloqueio": {
+      "main": [
+        [
+          {
+            "node": "Possui body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "desbloqueio": {
+      "main": [
+        [
+          {
+            "node": "Possui body1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Possui body": {
+      "main": [
+        [
+          {
+            "node": "Select rows from agendamentos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "body errado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Possui body1": {
+      "main": [
+        [
+          {
+            "node": "Select rows from agendamentos2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "body errado1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encontrou ?": {
+      "main": [
+        [
+          {
+            "node": "Update rows in a table1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agendamento não encontrado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select rows from agendamentos": {
+      "main": [
+        [
+          {
+            "node": "Encontrou ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agendamento não encontrado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encontrou ?3": {
+      "main": [
+        [
+          {
+            "node": "Update rows in a table2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agendamento não encontrado2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select rows from agendamentos2": {
+      "main": [
+        [
+          {
+            "node": "Encontrou ?3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agendamento não encontrado2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update rows in a table1": {
+      "main": [
+        [
+          {
+            "node": "Agendamento atualizado1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update rows in a table2": {
+      "main": [
+        [
+          {
+            "node": "Agendamento atualizado2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "886f9d9d-ac6b-4f93-ba1e-251c16f4d406",
+  "meta": {
+    "instanceId": "0abc6863fbb63cc50453d4f4c724566c6c18eb154b74a98629e4a498d930319f"
+  },
+  "id": "A6r2uFaqfT2LJzy4",
+  "tags": []
+}
